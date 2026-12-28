@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Yeasin Ahammed — Portfolio v2 Interactive Layer
+   Yeasin Ahammed — Portfolio v2.5 Interactive Layer
+   Zero opacity:0 traps · Zero broken count-ups · Crisp Drawer & Lightbox
    ========================================================================== */
 (function () {
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,18 +47,34 @@
     });
   }
 
-  /* ---------- Scroll Progress, Sticky Nav Shadow & Back to Top ---------- */
+  /* ---------- Scroll Progress, Sticky Nav & Active Scroll Spy ---------- */
   var progressBar = document.getElementById('scrollProgress');
   var nav = document.querySelector('header.nav');
   var toTop = document.getElementById('toTop');
+  var spyLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  var spyTargets = spyLinks.map(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    return { link: a, el: document.getElementById(id) };
+  }).filter(function (x) { return !!x.el; });
+
   function onScroll() {
     var y = window.scrollY || document.documentElement.scrollTop;
-    if (nav) nav.classList.toggle('scrolled', y > 12);
-    if (toTop) toTop.classList.toggle('show', y > 520);
+    if (nav) nav.classList.toggle('scrolled', y > 10);
+    if (toTop) toTop.classList.toggle('show', y > 640);
     if (progressBar) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
       var pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
       progressBar.style.width = pct.toFixed(1) + '%';
+    }
+    if (spyTargets.length) {
+      var active = null;
+      for (var i = 0; i < spyTargets.length; i++) {
+        var r = spyTargets[i].el.getBoundingClientRect();
+        if (r.top <= 160) active = spyTargets[i].link;
+      }
+      spyTargets.forEach(function (x) {
+        x.link.classList.toggle('active', x.link === active);
+      });
     }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -90,218 +107,131 @@
       var email = btn.getAttribute('data-copy-email') || 'pm@yeasinahammed.com';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(function () {
-          showToast('Copied ' + email + ' to clipboard');
-        }).catch(function () {
-          showToast('Email: ' + email);
-        });
+          showToast('Copied ' + email);
+        }).catch(function () { showToast('Email: ' + email); });
       } else {
         showToast('Email: ' + email);
       }
     });
   });
 
-  /* ---------- Scroll Reveal ---------- */
-  var revealTargets = document.querySelectorAll(
-    '.section-head, .stat-tile, .impact-card, .lab-card, .field-card, .cert, .tl-item, .teach-main, .community-card, .earlier, .achievement, .work-list li, .xcard, .insight-mini, .moments-card, .project'
-  );
-  revealTargets.forEach(function (el) { el.classList.add('reveal'); });
-  if ('IntersectionObserver' in window && !reduced) {
-    var rio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('in');
-          rio.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    revealTargets.forEach(function (el) { rio.observe(el); });
-    setTimeout(function () {
-      revealTargets.forEach(function (el) { el.classList.add('in'); });
-    }, 2200);
-  } else {
-    revealTargets.forEach(function (el) { el.classList.add('in'); });
-  }
-
-  /* ---------- Count-up Numbers ---------- */
-  function animateCount(el) {
-    var target = parseFloat(el.getAttribute('data-target'));
-    var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
-    if (isNaN(target)) return;
-    if (reduced) { el.textContent = target.toFixed(dec); return; }
-    var dur = 1200, start = null;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * eased).toFixed(dec);
-      if (p < 1) requestAnimationFrame(step);
-      else el.textContent = target.toFixed(dec);
+  /* ---------- Case Study Slide-Over Drawer ---------- */
+  var drawer = document.getElementById('caseDrawer');
+  var caseData = {
+    bayna: {
+      org: 'Truck Lagbe · Payments & Marketplace',
+      title: 'Bayna Security Deposit, Wallet & Bangla QR',
+      kpis: [
+        { val: '+1.25%', lbl: 'Marketplace revenue lift' },
+        { val: '+5%', lbl: 'Trip completion success' },
+        { val: '0-to-1', lbl: 'Wallet & Bangla QR shipped' },
+        { val: '500k+', lbl: 'Truck owners & drivers served' }
+      ],
+      problem: 'At truck stands, cancellations and payment disputes broke trust on both sides when a high-value load was on the line. Truck owners and shippers needed a frictionless, trusted security deposit and digital settlement rail.',
+      field: 'Visited Tejgaon and regional truck stands to observe how cash deposits, trip commitments, and settlements actually work on the ground rather than designing from assumptions.',
+      shipped: 'Led Bayna end to end — including legal & regulatory review and the bKash B2B partnership. Simultaneously built the marketplace wallet from scratch and rolled out Bangla QR payment acceptance.',
+      outcome: 'Lifted marketplace revenue by 1.25% and trip success rate by 5%, while establishing Truck Lagbe’s foundational digital wallet and QR payment infrastructure.'
+    },
+    apon: {
+      org: 'Apon Bazaar · RMG Fintech & Financial Inclusion',
+      title: 'Bank-Approved Credit Scoring for Undocumented Workers',
+      kpis: [
+        { val: '−67%', lbl: 'Loan processing time' },
+        { val: '+27%', lbl: 'Customer satisfaction (CSAT)' },
+        { val: '78%', lbl: 'Garment demand captured' },
+        { val: '~৳40B', lbl: 'Addressable opportunity' }
+      ],
+      problem: 'Ready-made garment (RMG) workers lacked formal payslips and credit bureau history, locking millions of salaried factory workers out of fair formal credit.',
+      field: 'Visited garment factories face-to-face and ran the RMG Worker Fintech Engagement Program with MicroSave Consulting (MSC) to understand real income cycles, grocery credit needs, and trust barriers.',
+      shipped: 'Designed an alternative credit scoring model jointly with partner banks and guided it through formal bank approval, alongside launching Apon’s digital wallet, installment credit product, and UNCDF/a2i KPI reporting.',
+      outcome: 'Cut loan processing time by 67% for undocumented workers, lifted CSAT by 27%, and shaped an installment product capturing 78% of RMG demand.'
+    },
+    tally: {
+      org: 'Tally Khata · MSME Digital Finance',
+      title: 'TallyPay & TallyCredit for 5M+ Small Shops',
+      kpis: [
+        { val: '+70%', lbl: 'TallyPay / IDTP adoption' },
+        { val: '−30%', lbl: 'TallyCredit risk score' },
+        { val: '+27%', lbl: 'UX satisfaction lift' },
+        { val: '5M+', lbl: 'Small businesses on platform' }
+      ],
+      problem: 'Neighbourhood dokan owners managed ledgers, baki (informal credit), and supplier payments on paper — digital payments and nano-credit failed whenever flows felt too complex or untrustworthy.',
+      field: 'Ran ethnographic field visits, surveys, and focus groups directly inside neighbourhood shops to design flows in the everyday language and habits of Bangladeshi merchants.',
+      shipped: 'Owned the full product lifecycle for TallyPay and TallyCredit — authored payment integration PRDs, IDTP workflows, and refined credit scoring criteria for thin-file merchants.',
+      outcome: 'Increased TallyPay/IDTP adoption by 70%, cut TallyCredit risk score by 30%, and improved merchant UX satisfaction by 27%.'
+    },
+    credit: {
+      org: 'Truck Lagbe · Credit Operations & Retention',
+      title: 'Marketplace Credit Automation & Rating Retention Engine',
+      kpis: [
+        { val: '−33–48%', lbl: 'Credit processing time cut' },
+        { val: '76%', lbl: 'Rating system adoption' },
+        { val: '+16%', lbl: 'Trip completion lift' },
+        { val: 'BRTC', lbl: 'Category & Promo Control shipped' }
+      ],
+      problem: 'Marketplace credit reconciliation across challans, QuickBooks accounting, and wallet rules was slow and manual, while trip quality signals lacked a structured feedback loop.',
+      field: 'Mapped operational bottlenecks with finance, ops, and fleet teams to eliminate handoff friction across challan verification and post-trip feedback.',
+      shipped: 'Authored PRDs, user stories, and acceptance criteria for Challan Management, QuickBooks integration, wallet rules, BRTC category, Promo Controlled, and the trip rating & retention model — owning UAT through rollout.',
+      outcome: 'Cut Marketplace Credit processing time by 33–48%, reached 76% rating adoption, and lifted completion rate by 16%.'
     }
-    requestAnimationFrame(step);
-  }
-  var counters = document.querySelectorAll('.count[data-target]');
-  if ('IntersectionObserver' in window && counters.length) {
-    var cio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          animateCount(en.target);
-          cio.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.35 });
-    counters.forEach(function (el) { cio.observe(el); });
-  } else {
-    counters.forEach(animateCount);
-  }
-
-  /* ---------- Impact Cards: Expand + Filter ---------- */
-  var impactCards = document.querySelectorAll('#impactGrid .impact-card');
-  impactCards.forEach(function (card) {
-    var tog = card.querySelector('.story-toggle');
-    if (!tog) return;
-    function toggle(force) {
-      var open = typeof force === 'boolean' ? force : !card.classList.contains('open');
-      card.classList.toggle('open', open);
-      tog.setAttribute('aria-expanded', open ? 'true' : 'false');
-      tog.querySelector('.lbl').textContent = open ? 'Hide the story' : 'Read the story';
-    }
-    tog.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
-    card.addEventListener('click', function () { toggle(); });
-  });
-  document.querySelectorAll('[data-impact-filter]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('[data-impact-filter]').forEach(function (b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      });
-      var f = btn.getAttribute('data-impact-filter');
-      impactCards.forEach(function (card) {
-        var cats = (card.getAttribute('data-cat') || '').split(' ');
-        var show = f === 'all' || cats.indexOf(f) > -1;
-        card.style.display = show ? '' : 'none';
-        if (show) card.classList.add('in');
-      });
-    });
-  });
-
-  /* ---------- AI & Product Lab Filter ---------- */
-  var labCards = document.querySelectorAll('#labGrid .lab-card');
-  document.querySelectorAll('[data-lab-filter]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('[data-lab-filter]').forEach(function (b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      });
-      var f = btn.getAttribute('data-lab-filter');
-      labCards.forEach(function (card) {
-        var cats = (card.getAttribute('data-cat') || '').split(' ');
-        var show = f === 'all' || cats.indexOf(f) > -1;
-        card.style.display = show ? '' : 'none';
-        if (show) card.classList.add('in');
-      });
-    });
-  });
-
-  /* ---------- Expandable Beyond / Community Cards ---------- */
-  document.querySelectorAll('.xcard').forEach(function (card) {
-    var tog = card.querySelector('.story-toggle');
-    if (!tog) return;
-    var lbl = tog.querySelector('.lbl');
-    var closedText = lbl.textContent;
-    function toggle(force) {
-      var open = typeof force === 'boolean' ? force : !card.classList.contains('open');
-      card.classList.toggle('open', open);
-      tog.setAttribute('aria-expanded', open ? 'true' : 'false');
-      lbl.textContent = open ? 'Hide details' : closedText;
-    }
-    tog.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
-    card.addEventListener('click', function () { toggle(); });
-  });
-
-  var communityCard = document.getElementById('communityCard');
-  if (communityCard) {
-    var cTog = document.getElementById('communityToggle');
-    function cToggle(force) {
-      var open = typeof force === 'boolean' ? force : !communityCard.classList.contains('open');
-      communityCard.classList.toggle('open', open);
-      cTog.setAttribute('aria-expanded', open ? 'true' : 'false');
-      cTog.querySelector('.lbl').textContent = open ? 'Hide the post' : 'Read the full post';
-    }
-    cTog.addEventListener('click', function (e) { e.stopPropagation(); cToggle(); });
-    communityCard.addEventListener('click', function () { cToggle(); });
-  }
-
-  /* ---------- Experience Timeline Expand / Collapse ---------- */
-  document.querySelectorAll('.tl-item').forEach(function (item, idx) {
-    var body = item.querySelector('.tl-body');
-    var tog = item.querySelector('.tl-toggle');
-    if (!body || !tog) return;
-    function set(open) {
-      body.style.maxHeight = open ? body.scrollHeight + 40 + 'px' : '0px';
-      item.classList.toggle('collapsed', !open);
-      tog.setAttribute('aria-expanded', open ? 'true' : 'false');
-      tog.firstChild.textContent = open ? 'Hide details ' : 'Show details ';
-    }
-    set(idx === 0);
-    tog.addEventListener('click', function () { set(item.classList.contains('collapsed')); });
-    item._tlSet = set;
-  });
-  window.addEventListener('resize', function () {
-    document.querySelectorAll('.tl-item').forEach(function (item) {
-      if (!item.classList.contains('collapsed') && item._tlSet) item._tlSet(true);
-    });
-  });
-
-  /* ---------- Certification Marquee (fixed bohubrihi typo!) ---------- */
-  var marquee = document.getElementById('certMarquee');
-  var mTrack = document.getElementById('marqueeTrack');
-  if (marquee && mTrack) {
-    var clone = mTrack.children[0].cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    clone.querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; });
-    mTrack.appendChild(clone);
-    marquee.classList.add('live');
-  }
-  var certData = {
-    cspo: { name: 'Certified Scrum Product Owner (CSPO)', issuer: 'Master of Project Academy', year: '2026' },
-    michigan: { name: 'The Future of Payment Technologies', issuer: 'University of Michigan', year: '' },
-    darden: { name: 'Digital Product Management: Modern Fundamentals', issuer: 'University of Virginia — Darden School of Business', year: '' },
-    bohubrihi: { name: 'Digital Product Management', issuer: 'Bohubrihi', year: 'Nov 2023' },
-    udemy: { name: 'Top Startup Business Model', issuer: 'Udemy', year: '' },
-    googlepm: { name: 'Google Project Management Certificate', issuer: 'Google', year: 'Mar 2024' },
-    reforge: { name: 'Reforge', issuer: 'Reforge', year: 'Oct 2023' },
-    productschool: { name: 'Product Strategy & Roadmap', issuer: 'Product School', year: 'Oct 2023' }
   };
-  var detail = document.getElementById('certDetail');
-  var dName = document.getElementById('certDetailName');
-  var dMeta = document.getElementById('certDetailMeta');
-  function closeDetail() {
-    if (!detail) return;
-    detail.classList.remove('show');
-    document.querySelectorAll('.cert-badge').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-  }
-  if (detail && mTrack) {
-    mTrack.addEventListener('click', function (e) {
-      var badge = e.target.closest ? e.target.closest('[data-cert]') : null;
-      if (!badge) return;
-      var key = badge.getAttribute('data-cert');
-      var d = certData[key];
-      if (!d) return;
-      var wasActive = badge.getAttribute('aria-pressed') === 'true' && detail.classList.contains('show');
-      document.querySelectorAll('.cert-badge').forEach(function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-cert') === key ? 'true' : 'false');
-      });
-      if (wasActive) { closeDetail(); return; }
-      dName.textContent = d.name;
-      dMeta.innerHTML = 'Issued by <strong></strong>' + (d.year ? ' · Completed <strong></strong>' : '');
-      var strongs = dMeta.querySelectorAll('strong');
-      strongs[0].textContent = d.issuer;
-      if (d.year && strongs[1]) strongs[1].textContent = d.year;
-      detail.classList.add('show');
+
+  if (drawer) {
+    var dOrg = document.getElementById('dOrg');
+    var dTitle = document.getElementById('dTitle');
+    var dKpis = document.getElementById('dKpis');
+    var dProblem = document.getElementById('dProblem');
+    var dField = document.getElementById('dField');
+    var dShipped = document.getElementById('dShipped');
+    var dOutcome = document.getElementById('dOutcome');
+    var dClose = document.getElementById('drawerClose');
+
+    function openCase(key) {
+      var c = caseData[key];
+      if (!c) return;
+      dOrg.textContent = c.org;
+      dTitle.textContent = c.title;
+      dKpis.innerHTML = c.kpis.map(function (k) {
+        return '<div class="drawer-kpi"><b>' + k.val + '</b><span>' + k.lbl + '</span></div>';
+      }).join('');
+      dProblem.textContent = c.problem;
+      dField.textContent = c.field;
+      dShipped.textContent = c.shipped;
+      dOutcome.textContent = c.outcome;
+      drawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (dClose) dClose.focus();
+    }
+    function closeCase() {
+      drawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('[data-case]').forEach(function (el) {
+      el.addEventListener('click', function () { openCase(el.getAttribute('data-case')); });
     });
-    var closeBtn = document.getElementById('certDetailClose');
-    if (closeBtn) closeBtn.addEventListener('click', closeDetail);
+    if (dClose) dClose.addEventListener('click', closeCase);
+    drawer.addEventListener('click', function (e) { if (e.target === drawer) closeCase(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) closeCase();
+    });
   }
 
-  /* ---------- Gallery Tabs + Scroll-Snap Sliders + Lightbox ---------- */
+  /* ---------- Prototype Index Filter ---------- */
+  var protoRows = document.querySelectorAll('#protoList .proto-row');
+  document.querySelectorAll('[data-proto-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('[data-proto-filter]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      var f = btn.getAttribute('data-proto-filter');
+      protoRows.forEach(function (row) {
+        var cats = (row.getAttribute('data-cat') || '').split(' ');
+        row.style.display = (f === 'all' || cats.indexOf(f) > -1) ? '' : 'none';
+      });
+    });
+  });
+
+  /* ---------- Gallery Tabs, Horizontal Arrows & Lightbox ---------- */
   document.querySelectorAll('[data-gallery-tab]').forEach(function (tab) {
     tab.addEventListener('click', function () {
       var target = tab.getAttribute('data-gallery-tab');
@@ -314,99 +244,33 @@
     });
   });
 
-  function initSlider(prefix) {
-    var vp = document.getElementById(prefix + 'Viewport');
-    var track = document.getElementById(prefix + 'Track');
-    if (!vp || !track) return;
-    var slides = Array.prototype.slice.call(track.querySelectorAll('.moment-slide'));
-    var dotsBox = document.getElementById(prefix + 'Dots');
-    var count = document.getElementById(prefix + 'Count');
-    var prev = document.getElementById(prefix + 'Prev');
-    var next = document.getElementById(prefix + 'Next');
-    var pauseBtn = document.getElementById(prefix + 'Pause');
-    var idx = 0, timer = null, userPaused = reduced, hovering = false, focused = false;
-
-    var dots = slides.map(function (_, i) {
-      var d = document.createElement('button');
-      d.type = 'button';
-      d.className = 'moment-dot';
-      d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-      d.addEventListener('click', function () { resetTimer(); goTo(i); });
-      dotsBox.appendChild(d);
-      return d;
+  document.querySelectorAll('[data-strip-prev]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var strip = document.getElementById(btn.getAttribute('data-strip-prev'));
+      if (strip) strip.scrollBy({ left: -400, behavior: reduced ? 'auto' : 'smooth' });
     });
-
-    function slideLeft(i) { return slides[i].offsetLeft - track.offsetLeft - 18; }
-    function goTo(i) {
-      idx = Math.max(0, Math.min(slides.length - 1, i));
-      vp.scrollTo({ left: slideLeft(idx), behavior: reduced ? 'auto' : 'smooth' });
-      render();
-    }
-    function render() {
-      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
-      if (count) count.textContent = (idx + 1) + ' / ' + slides.length;
-      if (prev) prev.disabled = idx === 0;
-      if (next) next.disabled = idx === slides.length - 1;
-      if (pauseBtn) {
-        pauseBtn.textContent = userPaused ? '▶' : '❚❚';
-        pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-      }
-    }
-    var ticking = false;
-    vp.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        var best = 0, bd = 1e12;
-        slides.forEach(function (sl, i) {
-          var d = Math.abs(slideLeft(i) - vp.scrollLeft);
-          if (d < bd) { bd = d; best = i; }
-        });
-        if (best !== idx) { idx = best; render(); }
-      });
-    }, { passive: true });
-    function start() {
-      if (timer || reduced) return;
-      timer = setInterval(function () {
-        if (document.hidden || userPaused || hovering || focused) return;
-        goTo(idx >= slides.length - 1 ? 0 : idx + 1);
-      }, 6000);
-    }
-    function resetTimer() { if (timer) { clearInterval(timer); timer = null; start(); } }
-    if (prev) prev.addEventListener('click', function () { resetTimer(); goTo(idx - 1); });
-    if (next) next.addEventListener('click', function () { resetTimer(); goTo(idx + 1); });
-    if (pauseBtn) pauseBtn.addEventListener('click', function () { userPaused = !userPaused; render(); });
-    vp.addEventListener('mouseenter', function () { hovering = true; });
-    vp.addEventListener('mouseleave', function () { hovering = false; });
-    vp.addEventListener('focusin', function () { focused = true; });
-    vp.addEventListener('focusout', function () { focused = false; });
-    vp.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); resetTimer(); goTo(idx + 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); resetTimer(); goTo(idx - 1); }
+  });
+  document.querySelectorAll('[data-strip-next]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var strip = document.getElementById(btn.getAttribute('data-strip-next'));
+      if (strip) strip.scrollBy({ left: 400, behavior: reduced ? 'auto' : 'smooth' });
     });
-    render();
-    start();
-  }
-  initSlider('moments');
-  initSlider('origins');
+  });
 
-  /* Lightbox for Moment Photos */
   var lb = document.getElementById('yaLightbox');
   if (lb) {
     var lbImg = lb.querySelector('img');
     var lbTitle = lb.querySelector('.lightbox-cap strong');
     var lbText = lb.querySelector('.lightbox-cap span');
     var lbClose = lb.querySelector('.lightbox-close');
-    document.querySelectorAll('.moment-media-wrap').forEach(function (wrap) {
-      wrap.addEventListener('click', function () {
-        var img = wrap.querySelector('img');
-        var fig = wrap.closest('figure');
+    document.querySelectorAll('.photo-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var img = card.querySelector('img');
         if (!img) return;
         lbImg.src = img.src;
         lbImg.alt = img.alt;
-        lbTitle.textContent = fig && fig.querySelector('h3') ? fig.querySelector('h3').textContent : '';
-        lbText.textContent = fig && fig.querySelector('p') ? fig.querySelector('p').textContent : '';
+        lbTitle.textContent = card.querySelector('h3') ? card.querySelector('h3').textContent : '';
+        lbText.textContent = card.querySelector('p') ? card.querySelector('p').textContent : '';
         lb.classList.add('open');
         document.body.style.overflow = 'hidden';
       });
