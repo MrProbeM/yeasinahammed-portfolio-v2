@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR10JV6SPK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZR10JV6SPK');
+</script>
+<script>
+  (function(){try{var t=localStorage.getItem('ya-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="icon" type="image/x-icon" href="https://yeasinahammed.com/favicon.ico" />
+<link rel="icon" type="image/png" sizes="512x512" href="https://yeasinahammed.com/favicon.png" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How to write a PRD: product requirements document example</title>
+<meta name="description" content="How to write a PRD with a practical product requirements document example, template sections, acceptance criteria and common mistakes to avoid." />
+<meta name="keywords" content="how to write a PRD, product requirements document example, PRD template, product requirements document, acceptance criteria, product manager Bangladesh" />
+<link rel="canonical" href="https://yeasinahammed.com/insights/how-to-write-a-prd/" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://yeasinahammed.com/assets/yeasin-ahammed.jpg" />
+<meta property="og:title" content="How to write a PRD: product requirements document example" />
+<meta property="og:description" content="How to write a PRD with a practical product requirements document example, template sections, acceptance criteria and common mistakes to avoid." />
+<meta property="og:url" content="https://yeasinahammed.com/insights/how-to-write-a-prd/" />
+<meta property="og:site_name" content="Yeasin Ahammed" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How to write a PRD: product requirements document example" />
+<meta name="twitter:description" content="How to write a PRD with a practical product requirements document example, template sections, acceptance criteria and common mistakes to avoid." />
+<meta name="twitter:image" content="https://yeasinahammed.com/assets/yeasin-ahammed.jpg" />
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "How to write a product requirements document (PRD)", "description": "How to write a PRD with a practical product requirements document example, template sections, acceptance criteria and common mistakes to avoid.", "author": {"@type": "Person", "@id": "https://yeasinahammed.com/#yeasin-ahammed", "name": "Yeasin Ahammed", "url": "https://yeasinahammed.com/"}, "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://yeasinahammed.com/assets/yeasin-ahammed.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://yeasinahammed.com/insights/how-to-write-a-prd/"}, "keywords": "how to write a PRD, product requirements document example, PRD template, product requirements document, acceptance criteria, product manager Bangladesh"}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a PRD in product management?", "acceptedAnswer": {"@type": "Answer", "text": "A PRD, or product requirements document, is a short document that states the problem, the users, the goals, the scope and the acceptance criteria for a product or feature. It explains what to build and why, and does not replace the technical design engineers write after it is agreed."}}, {"@type": "Question", "name": "How long should a PRD be?", "acceptedAnswer": {"@type": "Answer", "text": "Match the length to the risk. A small, reversible change needs a one-page note with a user story and acceptance criteria. A normal feature needs a few pages using the full template. Anything touching money, compliance or several teams needs the full PRD plus a technical design."}}, {"@type": "Question", "name": "What is the difference between a PRD and a user story?", "acceptedAnswer": {"@type": "Answer", "text": "A user story is one small unit inside a PRD. It says who wants something, what they want and why, with acceptance criteria a tester can check. The PRD adds the problem, evidence, goals, non-goals, constraints and rollout plan around those stories."}}, {"@type": "Question", "name": "Who writes the PRD, the PM or the engineer?", "acceptedAnswer": {"@type": "Answer", "text": "The product manager owns the PRD, but does not write it alone. Design, engineering, QA and support each add what the PM cannot see alone. A PRD written in a closed room usually fails in the first review."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yeasinahammed.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://yeasinahammed.com/insights/"}, {"@type": "ListItem", "position": 3, "name": "How to write a product requirements document (PRD)", "item": "https://yeasinahammed.com/insights/how-to-write-a-prd/"}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../static/v2.css" />
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../../" aria-label="Yeasin Ahammed — home">
+      <img class="nav-photo" src="https://yeasinahammed.com/assets/yeasin-ahammed.jpg" alt="Yeasin Ahammed" width="40" height="40" />
+      <span class="brand-text"><strong>Yeasin Ahammed</strong><span>Product Manager</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="../../#impact">Impact</a>
+      <a href="../../#projects">AI &amp; Builds</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../consulting/">Consulting</a>
+      <a class="active" href="../" aria-current="page">Insights</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a class="nav-cta" href="../../contact/"><span class="nav-cta-text">Work with me</span><span aria-hidden="true">→</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="column">
+<p style="margin:0"><a class="back" href="../">&larr; Back to Insights</a></p>
+<h1>How to write a product requirements document (PRD)</h1>
+<p class="byline">By <a href="../../about/">Yeasin Ahammed</a>, product manager in Dhaka (fintech, payments, logistics), Lead Instructor for Product Management Training. 20 December 2026 &middot; 10 min read.</p>
+<nav class="toc" aria-label="Table of contents"><h2>On this page</h2><ol><li><a href="#quick-answer-how-to-write-a-prd">Quick answer: how to write a PRD</a></li><li><a href="#what-a-prd-is-and-is-not">What a product requirements document is, and is not</a></li><li><a href="#prd-template-sections">The PRD template: sections that earn their place</a></li><li><a href="#writing-each-section-step-by-step">Writing each section, step by step</a></li><li><a href="#product-requirements-document-example">A practical product requirements document example</a></li><li><a href="#common-prd-mistakes">Common PRD mistakes that waste engineering time</a></li><li><a href="#how-long-should-a-prd-be">How long should a PRD be?</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></nav>
+<article>
+
+<p>Every product manager learns how to write a PRD the hard way. You write a long document. Nobody reads it. Engineering builds something slightly different from what you meant. QA asks questions you thought you had answered. The release slips, and everyone blames the document.</p>
+<p>I have written PRDs for payments, wallets, QR, credit and settlement products in Bangladesh, at Truck Lagbe, Apon Bazaar and Tally Khata. The format below is the one that survives contact with a real team. It is short, it puts the problem before the solution, and it gives design, engineering and QA what they need to build the same thing.</p>
+
+<h2 id="quick-answer-how-to-write-a-prd">Quick answer: how to write a PRD</h2>
+<p>To write a PRD, state the problem and the evidence in one paragraph, name the users, define one primary success metric, list what is in scope and what is not, write user stories with testable acceptance criteria, attach designs, and log constraints, risks and open questions with owners. Keep it short enough that the whole team reads it, and specific enough that two engineers would build the same thing.</p>
+
+<h2 id="what-a-prd-is-and-is-not">What a product requirements document is, and is not</h2>
+<p>A product requirements document explains what you are building, for whom, why it matters, and how you will know it worked. It is the single source of truth that product, design, engineering, QA and business stakeholders agree on before building starts.</p>
+<p>A PRD is not a technical design. It should not dictate database schemas, API internals or code structure. Engineers own those decisions, and they make better ones when the PRD is clear about the user problem and the constraints. A PRD is also not a sales pitch, a roadmap, or a wish list. If a section does not help someone make a decision or build the right thing, cut it.</p>
+<p>One test I use in my Skill Jobs classes: if a smart outsider can explain back the problem, user, scope and success metric in two minutes, the document works. New to the vocabulary? The <a href="../product-management-terms-glossary/">100 tech terms glossary for product managers</a> covers PRD, acceptance criteria and related terms in plain language.</p>
+
+<h2 id="prd-template-sections">The PRD template: sections that earn their place</h2>
+<p>Use this PRD template for a normal feature. Keep every section, but keep each one tight.</p>
+<div class="table-wrap"><table>
+<tr><th>Section</th><th>What to write</th><th>Common failure</th></tr>
+<tr><td>Header</td><td>Owner, status, reviewers, links, last updated date</td><td>No owner, so nobody updates it</td></tr>
+<tr><td>Problem and evidence</td><td>Who has the problem, what gets in the way, data or user quotes</td><td>Describing a missing feature as the problem</td></tr>
+<tr><td>Goals and metrics</td><td>One primary metric, input metrics, one guardrail, baseline and target</td><td>Vanity metrics with no baseline</td></tr>
+<tr><td>Users and context</td><td>Primary and secondary users, their situation, current workaround</td><td>Writing for everyone, so for no one</td></tr>
+<tr><td>Scope and non-goals</td><td>Must, should and could for this release, plus what you will not do</td><td>Non-goals left blank</td></tr>
+<tr><td>User stories</td><td>Who, what and why, each with acceptance criteria</td><td>Stories with no testable criteria</td></tr>
+<tr><td>Designs and states</td><td>Flows, wireframes, empty, loading, error and success states</td><td>Only the happy path is designed</td></tr>
+<tr><td>Constraints and dependencies</td><td>Deadlines, integrations, compliance, vendors, data limits</td><td>Found late, after estimates</td></tr>
+<tr><td>Analytics and rollout</td><td>Events to track, release plan, rollback plan</td><td>Shipping with no way to measure</td></tr>
+<tr><td>Risks and open questions</td><td>Unknowns with an owner and a date, decisions already made</td><td>Questions hidden until the review</td></tr>
+</table></div>
+
+<h2 id="writing-each-section-step-by-step">Writing each section, step by step</h2>
+<h3>Start with the problem, not the solution</h3>
+<p>Write the problem in one paragraph. Name the user, the job they are trying to do, what blocks them, and what it costs them or the business. Then add evidence: support tickets, funnel data, field visits, interview notes. In Bangladesh marketplace and fintech work, the phone-call and notebook workaround often tells you more than a survey.</p>
+<p>Watch for the classic trap. "Users need a download button" is not a problem. It is a solution wearing a problem costume. Ask why three times. The real problem might be that users cannot prove a payment happened, which opens better solutions than a button.</p>
+<h3>Define success before the solution</h3>
+<p>Pick one primary metric that proves the problem got smaller. Add two or three input metrics that move earlier, and one guardrail metric that must not get worse, such as support tickets, failed transactions or page load time. Write the baseline, the target and the measurement window. If you cannot name a baseline, your first task is instrumentation, not the feature.</p>
+<h3>Name the users and their current workaround</h3>
+<p>Describe the primary user in their real context. A truck owner checking earnings on a low-cost Android phone, on a weak network, in Bangla, is a different design problem from a finance manager on a laptop. State the device, language, connectivity and literacy assumptions in the PRD.</p>
+<h3>Set scope with must, should and could</h3>
+<p>Label every requirement. Must means the release cannot ship without it. Should means important, but it can follow shortly. Could means nice to have if time remains. Then write the non-goals with the same energy. Three to five honest non-goals save more meetings than any other section.</p>
+<h3>Write user stories with acceptance criteria</h3>
+<p>Use the simple format. As a user, I want an action, so that I get a benefit. Then attach acceptance criteria in Given, When, Then form. Criteria are the most valuable part of the whole document, because they turn opinions into statements a tester can verify without asking what you meant. Include the failure case and the privacy case, not only the happy path. The example below shows how.</p>
+<h3>Close with constraints, rollout and open questions</h3>
+<p>List dependencies early: a payment partner, a compliance review, a data migration, another team's API. State how you will roll out, to whom first, and how you will roll back if the guardrail metric moves. Finish with open questions, each with an owner and a date. An open question with no owner is just a future argument.</p>
+
+<h2 id="product-requirements-document-example">A practical product requirements document example</h2>
+<p>Here is a shortened example from the kind of work I do in logistics payments. The numbers are placeholders. In a real PRD you fill them from your own data before the review.</p>
+<p><strong>Title:</strong> Payment status and earnings receipt for truck owners. <strong>Owner:</strong> Product. <strong>Status:</strong> In review.</p>
+<p><strong>Problem.</strong> Truck owners cannot easily confirm whether a trip payment has settled into their wallet. They call support or the operations team, and they keep screenshots as proof. Support spends time answering status questions instead of solving real payment failures.</p>
+<p><strong>Goal and metrics.</strong> Primary: reduce payment-status support contacts per completed trip, from the current baseline to an agreed target within one month of full rollout. Inputs: share of owners who open the earnings screen after a trip, and receipt views per trip. Guardrail: wallet balance complaints must not increase.</p>
+<p><strong>Users.</strong> Primary: truck owners on Android phones, Bangla first, often on slow networks. Secondary: support agents who need the same status view to answer consistently.</p>
+<p><strong>Scope.</strong> Must: trip-wise payment status (pending, settled, failed), amount and date, a shareable receipt, Bangla and English labels. Should: filter by month. Non-goals: no new payment method, no credit offers, no changes to settlement timing in this release.</p>
+<p><strong>User story.</strong> As a truck owner, I want to see whether each trip payment has settled, so that I do not need to call support to confirm my earnings.</p>
+<p><strong>Acceptance criteria.</strong> Given a settled trip, when the owner opens the earnings screen, then the trip shows the settled status, amount and settlement date in the selected language. Given a failed payment, when the owner opens the trip, then they see a plain-language reason and the next step, not an error code. Given an owner with no trips this month, when they open the screen, then they see a helpful empty state, not a blank page. Given another owner's trip ID, when someone opens the receipt link, then they cannot see the amount or personal details.</p>
+<p><strong>Rollout.</strong> Release to a small owner group first, watch the guardrail metric and support contacts for a week, then expand. Rollback: hide the new screen behind the existing flag and keep the old earnings view.</p>
+<p>Notice what the example does not contain. No database design, no invented results, no promise the product cannot keep. That honesty is the whole craft. This structure also answers most product sense interview questions well, as I explain in <a href="../product-manager-interview-questions-bangladesh/">product manager interview questions and answers in Bangladesh</a>.</p>
+
+<h2 id="common-prd-mistakes">Common PRD mistakes that waste engineering time</h2>
+<ul>
+<li><strong>Starting with features.</strong> A feature list with no problem invites building the wrong thing well.</li>
+<li><strong>Metrics with no baseline.</strong> A target without a starting point cannot be judged after launch.</li>
+<li><strong>Only the happy path.</strong> Empty, loading, error, offline and permission states are where users actually get stuck.</li>
+<li><strong>Hidden open questions.</strong> Unknowns raised in the review meeting cost a week. Unknowns logged early cost an afternoon.</li>
+<li><strong>Writing alone.</strong> Design, engineering, QA and support each see failure modes the PM cannot. Review together before estimates, not after.</li>
+<li><strong>Never updating it.</strong> Decisions made in chat that never reach the PRD create two versions of the truth. Update the document, or it stops being the source of truth.</li>
+</ul>
+<p>AI tools now draft PRDs in minutes, and that is genuinely useful for first versions, summaries and edge-case lists. But a fast draft is not a correct one. The judgment parts, the problem, the metric, the non-goals and the trade-offs, are still yours. I wrote about that shift in <a href="../how-ai-is-changing-the-product-manager-role/">how AI is changing the product manager role</a>.</p>
+
+<h2 id="how-long-should-a-prd-be">How long should a PRD be?</h2>
+<p>Match the document to the risk. A small, reversible change, like a label or a new field, needs a ticket with a story and acceptance criteria. A feature, like a new workflow or integration, needs the full template in a few pages. A new product, or anything touching money, compliance or several teams, needs the full PRD plus a technical design owned by engineering.</p>
+<p>The more people, money and irreversibility involved, the more the PRD must carry. The goal is never length. It is building the right thing once, and proving afterwards whether it worked. If your team needs help with this process, see my <a href="../../consulting/">product management consulting</a> page.</p>
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>What is a PRD in product management?</strong> A PRD, or product requirements document, is a short document that states the problem, the users, the goals, the scope and the acceptance criteria for a product or feature. It explains what to build and why, and does not replace the technical design engineers write after it is agreed.</p>
+<p><strong>How long should a PRD be?</strong> Match the length to the risk. A small, reversible change needs a one-page note with a user story and acceptance criteria. A normal feature needs a few pages using the full template. Anything touching money, compliance or several teams needs the full PRD plus a technical design.</p>
+<p><strong>What is the difference between a PRD and a user story?</strong> A user story is one small unit inside a PRD. It says who wants something, what they want and why, with acceptance criteria a tester can check. The PRD adds the problem, evidence, goals, non-goals, constraints and rollout plan around those stories.</p>
+<p><strong>Who writes the PRD, the PM or the engineer?</strong> The product manager owns the PRD, but does not write it alone. Design, engineering, QA and support each add what the PM cannot see alone. A PRD written in a closed room usually fails in the first review.</p>
+
+</article>
+<div class="share" aria-label="Share this article"><strong>Share</strong>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fyeasinahammed.com%2Finsights%2Fhow-ai-is-changing-the-product-manager-role%2F" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyeasinahammed.com%2Finsights%2Fhow-ai-is-changing-the-product-manager-role%2F" target="_blank" rel="noopener">Facebook</a>
+<a href="https://wa.me/?text=How%20to%20write%20a%20product%20requirements%20document%20(PRD)%20https%3A%2F%2Fyeasinahammed.com%2Finsights%2Fhow-to-write-a-prd%2F" target="_blank" rel="noopener">WhatsApp</a>
+<button type="button" id="copy" aria-live="polite">Copy link</button></div>
+<h2 style="font-size:28px">Related reading</h2>
+<div class="related">
+<div class="rcard"><p class="meta"><span class="chip">Career</span></p><h3><a href="../product-manager-interview-questions-bangladesh/">Product manager interview questions and answers in Bangladesh</a></h3><p>The five types of PM interview questions, with answer structures and local Bangladesh examples.</p></div>
+<div class="rcard"><p class="meta"><span class="chip">Guides</span></p><h3><a href="../product-management-terms-glossary/">100 tech terms every product manager should know</a></h3><p>A plain-language glossary of product, tech and AI terms for non-technical PMs.</p></div>
+<div class="rcard"><p class="meta"><span class="chip">AI</span></p><h3><a href="../how-ai-is-changing-the-product-manager-role/">How AI is changing the product manager role</a></h3><p>What AI took over from PMs, what became more valuable, and a practical 90-day plan to adapt.</p></div>
+<div class="rcard"><p class="meta"><span class="chip">Career</span></p><h3><a href="../how-to-become-a-product-manager-in-bangladesh/">How to become a product manager in Bangladesh</a></h3><p>A practical path into product management in Bangladesh, skills, portfolio and first role.</p></div>
+</div>
+<div class="cta"><h2>Need a PRD process your team will actually use?</h2><p>I take a small number of consulting conversations each month. See <a href="../../consulting/">product management consulting</a> or write to <a href="mailto:pm@yeasinahammed.com">pm@yeasinahammed.com</a>.</p></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Yeasin Ahammed · Dhaka, Bangladesh</span>
+    <div class="footer-links">
+      <a href="../../">Home</a>
+      <a href="../">All Insights</a>
+      <a href="../../consulting/">Consulting</a>
+      <a href="../../about/">About</a>
+      <a href="../../contact/">Contact</a>
+      <a href="../../terms/">Terms</a>
+      <a href="https://www.linkedin.com/in/yeasin-ahammed" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+<button id="toTop" type="button" aria-label="Back to top">↑</button>
+<script src="../../static/v2.js"></script>
+<script>
+document.getElementById('copy').addEventListener('click',function(){var b=this;
+function done(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link';},2000);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('https://yeasinahammed.com/insights/how-to-write-a-prd/').then(done,done);}else{done();}});
+</script>
+</body>
+</html>
